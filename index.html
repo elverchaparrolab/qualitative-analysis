@@ -469,9 +469,9 @@ tbody th{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em
 .acd-link{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--f4);background:var(--sunk);padding:12px 14px;margin:0 0 22px}
 .acd-link p{margin:0;flex:1 1 280px;font-size:14.5px}
 .acd-link a{font-weight:600;color:var(--accent)}
-</style>
+</style><link id="ec-identidad-css" data-tema="auto" rel="stylesheet" href="identidad/identidad.css"><div class="ec-identidad"><a class="ec-marca" href="https://elverchaparrolab.wordpress.com/"><img src="identidad/logo.svg" alt="">Elver Chaparro Cardozo</a><nav aria-label="Ecosistema de Elver Chaparro"><a href="https://elverchaparrolab.wordpress.com/#laboratorios">Laboratorios</a><a href="https://elverchaparrolab.wordpress.com/">Sitio principal</a></nav></div>
 
-<header class="top"><div class="wrap">
+<header class="top ec-portada"><div class="wrap">
 <a class="skip-content" href="#contenido">Saltar al contenido</a>
 <div class="topbar">
 <nav class="site-links" aria-label="Navegación del sitio de Elver Chaparro">
@@ -3336,7 +3336,7 @@ function pjTabCodigos(s, S){
   if (S.fam) { const f = s.fmap[S.fam]; h += `<div class="pj-card" style="margin-bottom:8px"><b>${esc(f.name)}</b><p style="margin:4px 0">${esc(f.desc)}</p>${f.stages.length ? `<div class="pj-row"><span class="count">Etapa:</span>${f.stages.map(i => `<button type="button" class="pj-chip" data-pjstage="${i}">${i + 1}. ${esc(s.stages[i].t)}</button>`).join("")}</div>` : ""}</div>`; }
   h += `<p class="count" style="margin:0 0 6px">${list.length} de ${s.codes.length} códigos</p>`;
   h += list.map(c => { const out = s.out[c.k] || [], inn = s.inn[c.k] || [], open = S.open[c.k] || S.code === c.k;
-    return `<article class="pj-code${S.code === c.k ? " pj-hl" : ""}" id="pjc-${c.k}"><div class="pj-ct"><b>${esc(c.name)}</b><span class="count">${c.q.length} ${c.q.length === 1 ? "cita" : "citas"}</span></div><p>${esc(c.desc)}</p>
+    return `<article class="pj-code${S.code === c.k ?" pj-hl" : ""}" id="pjc-${c.k}"><div class="pj-ct"><b>${esc(c.name)}</b><span class="count">${c.q.length} ${c.q.length === 1 ? "cita" : "citas"}</span></div><p>${esc(c.desc)}</p>
      <button type="button" class="pj-chip" data-pjfam="${c.fam}" style="background:${pjFamColor(s, c.fam)}">${esc(s.fmap[c.fam].name)}</button>
      <details ${open ? "open" : ""} data-pjk="${c.k}"><summary>Citas y relaciones</summary>
       ${c.q.length ? c.q.slice(0, 4).map(k => `<blockquote class="pj-bq"><p>«${esc(pjSnip(pjQt(s.qmap[k]), 220))}»</p></blockquote>`).join("") + (c.q.length > 4 ? `<span class="count">y ${c.q.length - 4} más en la pestaña Citas.</span>` : "") : `<span class="count">Código de organización, sin citas propias.</span>`}
@@ -3346,7 +3346,7 @@ function pjTabCodigos(s, S){
 }
 function pjMarked(s, list, sel){
   const ev = []; list.forEach(q => { ev.push([q.i, 1, q.k]); ev.push([q.j, -1, q.k]); }); ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  let h = "", pos = 0, open = []; const flush = to => { if (to <= pos) return; const t = esc(PJ_TXT.slice(pos, to)); h += open.length ? `<mark tabindex="0" data-pjqk="${open[open.length - 1]}" class="${open.includes(sel) ? "pj-on" : ""}" style="--d:${Math.min(open.length, 4)}">${t}</mark>` : t; pos = to; };
+  let h = "", pos = 0, open = []; const flush = to => { if (to <= pos) return; const t = esc(PJ_TXT.slice(pos, to)); h += open.length ? `<mark tabindex="0" data-pjqk="${open[open.length - 1]}" class="${open.includes(sel) ?"pj-on" : ""}" style="--d:${Math.min(open.length, 4)}">${t}</mark>` : t; pos = to; };
   ev.forEach(([p, t, k]) => { flush(p); if (t > 0) open.push(k); else open.splice(open.indexOf(k), 1); }); flush(PJ_TXT.length);
   return h;
 }
