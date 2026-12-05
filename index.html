@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es" class="ec-rediseno">
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://abacus.jasoncameron.dev https://cdn.jsdelivr.net https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Modelos de análisis cualitativo · Maestría en Educación UPTC · Elver Chaparro Cardozo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
@@ -3677,10 +3678,11 @@ document.addEventListener("click", async e => {
   catch(err) { $("#czMsg").textContent = "No se pudo crear el documento. Revise la conexión (la librería de Word se descarga la primera vez) e intente de nuevo."; }
   finally { w.disabled = false; }
 });
-document.addEventListener("change", async e => { if (e.target.id !== "czFile") return; const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  try { const o = JSON.parse(await f.text()); if (!o || typeof o !== "object" || !o.meta) throw 0;
+document.addEventListener("change", async e => { if (e.target.id !== "czFile") return; const f = e.target.files[0]; e.target.value = ""; if (!f) return; if (f.size > 5 * 1024 * 1024) { $("#czMsg").textContent = "El archivo supera el límite de 5 MB."; return; }
+  try { const o = JSON.parse(await f.text()); if (!o || typeof o !== "object" || Array.isArray(o) || !o.meta) throw 0;
     if (o.modelo && o.modelo !== czId && !confirm("Este respaldo es de otro modelo (" + (byId[o.modelo]?.nombre || o.modelo) + "). ¿Cargarlo aquí de todos modos?")) return;
-    delete o.modelo; localStorage.setItem(CZ_KEY(czId), JSON.stringify(o)); CZ = czLoad(byId[czId]); czRender(); $("#czMsg").textContent = "Respaldo recuperado."; }
+    const lim = (x, d=0) => d > 4 ? "" : typeof x === "string" ? x.slice(0, 20000) : typeof x === "number" || typeof x === "boolean" || x === null ? x : Array.isArray(x) ? x.slice(0, 500).map(i => lim(i, d+1)) : typeof x === "object" ? Object.fromEntries(Object.entries(x).filter(([k]) => !["__proto__","constructor","prototype"].includes(k)).map(([k, v]) => [k, lim(v, d+1)])) : "";
+    delete o.modelo; localStorage.setItem(CZ_KEY(czId), JSON.stringify(lim(o))); CZ = czLoad(byId[czId]); czRender(); $("#czMsg").textContent = "Respaldo recuperado."; }
   catch(_) { $("#czMsg").textContent = "No se pudo leer el archivo: no parece un respaldo de este cuaderno."; } });
 const czSlug = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"_").replace(/^_|_$/g,"").slice(0,40);
 const czNombre = ext => `Cuaderno_${czSlug(byId[czId].nombre.split(" (")[0])}${CZ.meta.estudiante ? "_" + czSlug(CZ.meta.estudiante) : ""}.${ext}`;
