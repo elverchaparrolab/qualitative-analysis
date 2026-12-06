@@ -211,7 +211,8 @@ html.ec-rediseno .confirm-dialog{max-height:calc(100dvh - 32px)!important}
 }
 /* Pulido final UX/contraste 2026-12-05 */
 html.ec-rediseno .ec-lab-banda .ec-contador-top{gap:22px}
-html.ec-rediseno .ec-lab-banda .ec-c{gap:7px}
+html.ec-rediseno .ec-lab-banda .ec-c{gap:8px}
+html.ec-rediseno .ec-lab-banda .ec-c svg{margin-right:2px}
 @media(max-width:900px){
  html.ec-rediseno .bot-abrir{bottom:calc(68px + env(safe-area-inset-bottom))!important}
 }
